@@ -1,0 +1,171 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REVERB | IMCS</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+
+  <style>
+    .reverb-intro {
+      margin-bottom: 32px;
+    }
+
+    .reverb-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0 28px;
+    }
+
+    .reverb-category {
+      padding: 16px;
+      border: 1px solid var(--border-color, #ddd);
+      background: var(--surface-color, #fff);
+    }
+
+    .reverb-category h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .reverb-category p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted-color, #666);
+    }
+
+    .reverb-process {
+      padding-left: 1.5rem;
+    }
+
+    .reverb-process li {
+      margin-bottom: 10px;
+    }
+
+    .reverb-note {
+      margin-top: 24px;
+      padding: 16px;
+      border-left: 3px solid var(--accent-color, #777);
+      background: var(--surface-color, #f7f7f7);
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 18mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #222 !important;
+      }
+
+      .site-header,
+      footer,
+      .text-link {
+        display: none !important;
+      }
+
+      .page {
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .reverb-category {
+        break-inside: avoid;
+      }
+    }
+  </style>
+<meta name="robots" content="noindex"></head>
+<body>
+
+  <header class="site-header"><a class="brand" href="../../"><span class="brand-mark">IMCS</span><span>記憶情報科学研究所</span></a><nav><a href="../../about/">研究所について</a><a href="./">研究プロジェクト</a><a href="../../archive/">公開アーカイブ</a></nav></header>
+
+  <main class="page">
+    <p class="eyebrow">RESEARCH PROJECT / REVERB</p>
+    <h1>記憶再構成システム</h1>
+    <p class="lead">Reconstruction and Evaluation of Recorded Episodic Behavioral-memory</p>
+
+    <section class="paper">
+      <h2>概要</h2>
+
+      <p>REVERBは、映像・音声・行動・感情・時間情報など、異なる形式で記録された記憶情報を統合し、特定の人物が経験した出来事の記憶を再構成する研究システムです。</p>
+
+      <p>記憶に関する情報は、必ずしも同一の人物や記録媒体から得られるとは限りません。REVERBは、それぞれの情報に含まれる特徴や関連性を解析し、同一の出来事に由来すると推定される情報を統合することで、一連の体験としての記憶を再構成します。</p>
+
+      <p>また、記録情報の欠落や不明瞭な部分については、周辺情報との整合性に基づいて推定・補完を行います。</p>
+
+      <h2>対象となる情報</h2>
+
+      <div class="reverb-categories">
+        <div class="reverb-category">
+          <h3>映像情報</h3>
+          <p>風景、人物、物体、周囲の状況など</p>
+        </div>
+
+        <div class="reverb-category">
+          <h3>音声情報</h3>
+          <p>会話、環境音、物音など</p>
+        </div>
+
+        <div class="reverb-category">
+          <h3>行動情報</h3>
+          <p>人物の動作、姿勢、移動など</p>
+        </div>
+
+        <div class="reverb-category">
+          <h3>感情情報</h3>
+          <p>体験に伴う感情や心理的反応など</p>
+        </div>
+
+        <div class="reverb-category">
+          <h3>時間情報</h3>
+          <p>各情報の発生順序や時間的な連続性など。記録情報に加え、他の情報から推定される場合があります。</p>
+        </div>
+      </div>
+
+      <h2>処理概念</h2>
+
+      <ol class="reverb-process">
+        <li>記録情報の取得と特徴抽出</li>
+        <li>構成要素間の関連性の解析</li>
+        <li>同一の出来事に由来する情報の推定</li>
+        <li>欠落情報および時間的連続性の補完</li>
+        <li>感情・行動情報の整合性評価</li>
+        <li>一連の体験としての記憶の再構成</li>
+      </ol>
+
+      <h2>評価と検証</h2>
+
+      <p>再構成された記憶は、構成情報間の整合性や時間的連続性、感情・行動情報の一貫性などを基準に評価されます。</p>
+
+      <p>これらの評価に加え、再構成された出来事の経験者および記憶の所有者を特定できるかどうかも、重要な検証項目として扱われます。</p>
+
+      <p>ただし、構成情報間の整合性が高いことは、それらが同一の人物によって経験されたことを直接証明するものではありません。再構成結果と実際の体験との関係については、別途検証が必要となります。</p>
+
+      <div class="reverb-note">
+        <strong>補足</strong>
+        <p>REVERBは、記録された情報を単純に連結して映像化するものではありません。複数の情報から、実際に経験された出来事の構造を推定し、その記憶を再構成することを目的としています。</p>
+      </div>
+
+      <p class="note">本ページは研究概要です。個別の研究資料は公開アーカイブを参照してください。</p>
+    </section>
+
+    <p><a class="text-link" href="../related/">研究活動に関する関連資料 →</a></p>
+    <a class="text-link" href="../../archive/">公開アーカイブへ →</a>
+  </main>
+
+  <footer><span>© IMCS<br>Institute for Memory and Cognitive Studies</span><span>研究所<br><a href="../../about/">研究所について</a> / <a href="../../about/research-fields/">研究領域</a> / <a href="../../about/members/">研究員紹介</a></span><span>研究活動<br><a href="../../activity/">研究活動</a> / <a href="../../news/">お知らせ</a> / <a href="../../archive/">公開アーカイブ</a></span><span>お問い合わせ<br><a href="../../contact/">お問い合わせ</a> / <a href="../../recruit/">研究員募集</a></span><span><a href="../../privacy/">プライバシーポリシー</a></span></footer>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>処理要求の追跡記録 | IMCS</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+<meta name="robots" content="noindex"></head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="../../../">
+    <span class="brand-mark">IMCS</span>
+    <span>記憶情報科学研究所</span>
+  </a>
+  <nav>
+    <a href="../../../about/">研究所について</a>
+    <a href="../../../research/reverb/">研究・システム</a>
+    <a href="../../../archive/">公開アーカイブ</a>
+  </nav>
+</header>
+
+<main class="page">
+  <p class="eyebrow">SYSTEM / INTERNAL RECORD</p>
+  <h1>処理要求の追跡記録</h1>
+  <p class="lead">
+    未分類情報に対して発行された変更要求について、
+    システムログおよび関連する処理履歴の照合を行った。
+  </p>
+
+  <section class="paper">
+    <p class="eyebrow">01 / INVESTIGATION SUMMARY</p>
+    <h2>調査概要</h2>
+
+    <dl>
+      <dt>調査対象</dt>
+      <dd>MR-001 に対する未分類情報の変更要求</dd>
+
+      <dt>調査範囲</dt>
+      <dd>REVERB処理ログ、認証ログ、ネットワーク接続履歴</dd>
+
+      <dt>調査目的</dt>
+      <dd>要求の発生経路および処理主体の特定</dd>
+
+      <dt>調査状態</dt>
+      <dd>継続中</dd>
+    </dl>
+
+    <p>
+      本調査では、外部からの不正アクセスおよび
+      旧形式データの読み込み処理に起因する異常動作の
+      可能性を優先して確認した。
+    </p>
+  </section>
+
+  <section class="paper">
+    <p class="eyebrow">02 / ACCESS TRACE</p>
+    <h2>アクセス経路の照合</h2>
+
+    <p>
+      要求が発生した時刻を中心に、対象システムの
+      ネットワーク接続履歴および認証履歴を照合した。
+    </p>
+
+    <table>
+      <tbody>
+        <tr>
+          <th>外部接続履歴</th>
+          <td>該当なし</td>
+        </tr>
+        <tr>
+          <th>認証セッション</th>
+          <td>確認できず</td>
+        </tr>
+        <tr>
+          <th>接続元アドレス</th>
+          <td>記録なし</td>
+        </tr>
+        <tr>
+          <th>API経由の要求</th>
+          <td>該当なし</td>
+        </tr>
+        <tr>
+          <th>旧形式データ処理</th>
+          <td>同時刻に実行履歴あり</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      現存するログの範囲では、外部ネットワークから
+      直接要求が送信された形跡は確認できなかった。
+      ただし、一部の旧形式データ処理については
+      詳細な実行履歴が残されておらず、
+      すべての経路を検証できたわけではない。
+    </p>
+
+    <div class="system-terminal">
+      <p>[ACCESS TRACE]</p>
+      <p>NETWORK INGRESS : NOT DETECTED</p>
+      <p>AUTH SESSION : NOT FOUND</p>
+      <p>REMOTE ADDRESS : UNAVAILABLE</p>
+      <p>LEGACY PROCESS : DETECTED</p>
+      <p>TRACE COMPLETENESS : PARTIAL</p>
+    </div>
+  </section>
+
+  <section class="paper">
+    <p class="eyebrow">03 / PROCESS TRACE</p>
+    <h2>処理履歴の照合</h2>
+
+    <p>
+      ネットワーク経由の要求が確認できなかったため、
+      次にREVERB内部の処理履歴を照合した。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>時刻</th>
+          <th>処理内容</th>
+          <th>結果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>09:12:35</td>
+          <td>MR-001再構成完了</td>
+          <td>正常</td>
+        </tr>
+        <tr>
+          <td>09:12:36</td>
+          <td>未分類情報を検出</td>
+          <td>検出</td>
+        </tr>
+        <tr>
+          <td>09:12:36</td>
+          <td>処理要求を受信</td>
+          <td>要求元不明</td>
+        </tr>
+        <tr>
+          <td>09:12:37</td>
+          <td>処理主体の照合</td>
+          <td>登録情報なし</td>
+        </tr>
+        <tr>
+          <td>09:12:37</td>
+          <td>記録種別の変更要求</td>
+          <td>拒否</td>
+        </tr>
+        <tr>
+          <td>09:12:38</td>
+          <td>処理競合を検出</td>
+          <td>異常</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      特異な点として、要求はREVERBの処理が実行されている
+      タイミングで発生している。
+      しかし、要求を発行したプロセスの識別情報は、
+      登録済みの処理一覧から確認できなかった。
+    </p>
+
+    <div class="system-terminal">
+      <p>[PROCESS TRACE]</p>
+      <p>EXECUTION CONTEXT : REVERB RUNTIME</p>
+      <p>PROCESS ID : UNREGISTERED</p>
+      <p>PROCESS OWNER : UNKNOWN</p>
+      <p>REQUEST ORIGIN : UNRESOLVED</p>
+      <p>STATUS : UNIDENTIFIED PROCESS</p>
+    </div>
+  </section>
+
+  <section class="paper">
+    <p class="eyebrow">04 / REQUEST DETAIL</p>
+    <h2>要求内容の確認</h2>
+
+    <p>
+      受信した要求の内容を確認したところ、
+      対象情報の削除や外部への転送ではなく、
+      記録そのものの分類を変更する要求であった。
+    </p>
+
+    <table>
+      <tbody>
+        <tr>
+          <th>対象情報</th>
+          <td>MR-001 / 未分類情報</td>
+        </tr>
+        <tr>
+          <th>要求操作</th>
+          <td>CHANGE RECORD TYPE</td>
+        </tr>
+        <tr>
+          <th>変更要求値</th>
+          <td>NOT MEMORY</td>
+        </tr>
+        <tr>
+          <th>要求元</th>
+          <td>識別不能</td>
+        </tr>
+        <tr>
+          <th>処理結果</th>
+          <td>REJECTED</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      通常のシステム管理操作では、
+      記録の分類変更は管理者権限を持つ利用者、
+      または所定の管理処理によって実行される。
+      今回の要求には、いずれの実行主体も確認できなかった。
+    </p>
+
+    <p>
+      また、要求された変更値は、
+      REVERBの標準的な記録分類には存在しない。
+    </p>
+  </section>
+
+  <section class="paper">
+    <p class="eyebrow">05 / INVESTIGATOR'S NOTES</p>
+    <h2>調査担当者所見</h2>
+
+    <p>
+      現時点で、外部ネットワークからの侵入を示す
+      直接的な証拠は確認されていない。
+      一方、要求がREVERBの実行環境内で発生したように
+      記録されている点は、通常の不正アクセスとは異なる。
+    </p>
+
+    <p>
+      旧形式データの読み込み処理、または過去のシステム更新時に
+      残された未登録プロセスが、何らかの条件で実行された可能性はある。
+      ただし、該当する処理の実行履歴は不完全であり、
+      現時点で原因を特定することはできない。
+    </p>
+
+    <p>
+      なお、今回の要求は情報の取得や消去を目的としたものではなく、
+      対象情報を「記憶ではない」と分類することを求めている。
+      この要求がどのような目的で発行されたのかについては、
+      引き続き調査が必要である。
+    </p>
+
+    <p>
+      対象情報そのものに変更が加えられた形跡は、
+      現在のところ確認されていない。
+    </p>
+
+    <div class="system-terminal">
+      <p>[INVESTIGATION RESULT]</p>
+      <p>EXTERNAL ACCESS : NOT CONFIRMED</p>
+      <p>INTERNAL PROCESS : UNIDENTIFIED</p>
+      <p>REQUEST TYPE : RECORD CLASSIFICATION</p>
+      <p>REQUEST VALUE : NOT MEMORY</p>
+      <p>DATA DELETION : NOT DETECTED</p>
+      <p>CAUSE : UNRESOLVED</p>
+      <p>STATUS : INVESTIGATION CONTINUES</p>
+    </div>
+  </section>
+
+  <section class="paper">
+    <p class="eyebrow">06 / FOLLOW-UP</p>
+    <h2>今後の調査方針</h2>
+
+    <p>
+      本件については、旧形式データの処理履歴および
+      未登録プロセスの実行条件を引き続き確認する。
+    </p>
+
+    <p>
+      また、変更要求の対象となった未分類情報について、
+      現在の記録状態と過去の照合結果に差異がないか、
+      再検証を実施する。
+    </p>
+
+    <p class="note">
+      ※ 本記録は内部調査用の暫定資料であり、
+      原因の特定および最終的な評価を示すものではない。
+    </p>
+  </section>
+
+  <p>
+    <a class="text-link" href="../../../archive/MR-001/modified/">MR-001の再検証記録を確認する →</a>
+  </p>
+  <p>
+    <a class="text-link" href="../">← 未分類情報に関するシステム記録へ戻る</a>
+  </p>
+
+</main>
+
+<footer>
+  <p>Institute for Memory and Cognitive Studies</p>
+  <p>IMCS - 記憶情報科学研究所</p>
+</footer>
+
+</body>
+</html>

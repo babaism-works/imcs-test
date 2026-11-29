@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内部メール | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-document-data.js"></script>
+  <script defer src="../assets/js/portal-mail-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-mail-ui.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+<meta name="robots" content="noindex"></head>
+<body>
+  <div id="dashboard" data-page="mail" hidden>
+    <main class="dashboard-main">
+      <h1>内部メール</h1>
+      <div id="mail-layout" class="mail-layout">
+        <section class="dashboard-card mail-inbox" aria-labelledby="inbox-title">
+          <h2 id="inbox-title">受信トレイ</h2>
+          <label for="mail-query">メール検索</label>
+          <input id="mail-query" type="search" placeholder="件名・差出人・本文">
+          <label class="mail-filter"><input id="mail-unread" type="checkbox">未読のみ</label>
+          <p id="mail-count" role="status"></p>
+          <ul id="mail-results" class="entries"></ul>
+        </section>
+        <section class="dashboard-card mail-reader" aria-labelledby="mail-subject">
+          <button id="mail-back" class="secondary" type="button" hidden>受信トレイに戻る</button>
+          <h2 id="mail-subject" tabindex="-1">メール本文</h2>
+          <div id="mail-content">受信トレイからメールを選択してください。</div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>

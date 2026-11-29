@@ -1,0 +1,226 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REVERB 評価・処理ガイド | IMCS</title>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+<meta name="robots" content="noindex"></head>
+<body>
+
+<header class="site-header"><a class="brand" href="../../../"><span class="brand-mark">IMCS</span><span>記憶情報科学研究所</span></a><nav><a href="../../../about/">研究所について</a><a href="../">研究プロジェクト</a><a href="../../../archive/">公開アーカイブ</a></nav></header>
+
+<main class="page">
+  <p class="eyebrow">TECHNICAL DOCUMENT / REVERB</p>
+  <h1>REVERB 評価・処理ガイド</h1>
+
+  <p class="lead">
+    本資料は、REVERBにおける記憶情報の統合処理、
+    再構成および評価の基本的な考え方を示すものです。
+  </p>
+
+  <section class="paper">
+    <h2>1. 処理概要</h2>
+    <p>
+      REVERBは、複数の情報源から取得された記憶関連情報を統合し、
+      一連の出来事として再構成するシステムです。
+    </p>
+    <p>
+      基本的な処理は、以下の段階で構成されます。
+    </p>
+    <ol>
+      <li>情報の取得および登録</li>
+      <li>情報要素の分類と構造化</li>
+      <li>情報間の関連性の分析</li>
+      <li>時間的連続性の推定</li>
+      <li>欠落情報の補完</li>
+      <li>再構成結果の整合性評価</li>
+      <li>体験者および情報所有者の照合</li>
+    </ol>
+  </section>
+
+  <section class="paper">
+    <h2>2. 情報要素の分類</h2>
+    <p>
+      登録された情報は、内容に応じて以下の要素に分類されます。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>分類</th>
+          <th>内容</th>
+          <th>例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VISUAL</td>
+          <td>視覚情報</td>
+          <td>人物、場所、風景、物体</td>
+        </tr>
+        <tr>
+          <td>AUDIO</td>
+          <td>音声情報</td>
+          <td>会話、環境音、音の方向</td>
+        </tr>
+        <tr>
+          <td>BEHAVIOR</td>
+          <td>行動情報</td>
+          <td>移動、姿勢、動作</td>
+        </tr>
+        <tr>
+          <td>EMOTION</td>
+          <td>感情情報</td>
+          <td>感情の種類、強度、変化</td>
+        </tr>
+        <tr>
+          <td>TIME</td>
+          <td>時間情報</td>
+          <td>取得時刻、前後関係、推定時刻</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="paper">
+    <h2>3. 情報の取得元と推定情報</h2>
+    <p>
+      REVERBでは、登録された情報と、処理過程で生成された推定情報を
+      区別して管理します。
+    </p>
+    <p>
+      情報の取得元が確認できる場合は、その識別情報と取得条件を保持します。
+      一方、時間的な連続性や欠落部分の補完によって生成された情報は、
+      推定情報として記録されます。
+    </p>
+    <p>
+      推定情報は再構成に必要な要素ですが、
+      元の情報源から直接取得された記録として扱うことはできません。
+    </p>
+    <p class="note">
+      推定された情報の内容が既存の記録と整合していても、
+      その情報が実際に取得されたことを意味するものではありません。
+    </p>
+  </section>
+
+  <section class="paper">
+    <h2>4. 整合性の評価</h2>
+
+    <h3>時間的整合性</h3>
+    <p>
+      各情報要素の時刻や前後関係を分析し、
+      一連の出来事として成立する時間的な連続性を評価します。
+    </p>
+
+    <h3>意味的整合性</h3>
+    <p>
+      映像、音声、行動などの情報が、
+      同一の場面として矛盾なく解釈できるかを評価します。
+    </p>
+
+    <h3>感情的整合性</h3>
+    <p>
+      感情情報と再構成された場面の関係を分析し、
+      感情の種類や変化が場面の解釈と矛盾しないかを評価します。
+    </p>
+
+    <h3>情報の完全性</h3>
+    <p>
+      登録情報の欠損、重複、取得元の不明確さなどを確認します。
+    </p>
+  </section>
+
+  <section class="paper">
+    <h2>5. 体験者および所有者の照合</h2>
+    <p>
+      REVERBでは、再構成された出来事が特定の人物によって
+      経験されたものであるかを確認するため、
+      情報の取得元と体験者の対応関係を照合します。
+    </p>
+    <p>
+      この処理では、個々の情報要素が同じ人物に由来するかだけでなく、
+      それらが一連の体験として成立していたかを確認します。
+    </p>
+    <p>
+      複数の人物に由来する情報を統合した場合、
+      再構成結果に高い整合性が認められても、
+      その出来事全体を経験した人物が存在するとは限りません。
+    </p>
+    <p class="note">
+      再構成結果の整合性評価と、記憶の所有者の特定は、
+      独立した評価項目です。
+    </p>
+  </section>
+
+  <section class="paper">
+    <h2>6. 評価結果の記録</h2>
+    <p>
+      評価結果は、再構成内容の整合性、情報の完全性、
+      取得元の追跡可能性および所有者の照合結果に分けて記録されます。
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>評価項目</th>
+          <th>確認内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>RECONSTRUCTION</td>
+          <td>再構成処理の完了状態</td>
+        </tr>
+        <tr>
+          <td>CONSISTENCY</td>
+          <td>情報間の整合性</td>
+        </tr>
+        <tr>
+          <td>DATA INTEGRITY</td>
+          <td>登録情報の完全性</td>
+        </tr>
+        <tr>
+          <td>SOURCE TRACEABILITY</td>
+          <td>情報取得元の追跡可能性</td>
+        </tr>
+        <tr>
+          <td>MEMORY OWNER</td>
+          <td>記憶の所有者の照合結果</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="paper">
+    <h2>7. 運用上の注意</h2>
+    <ul>
+      <li>取得情報と推定情報を混同しないこと。</li>
+      <li>情報の取得元と取得条件を保持すること。</li>
+      <li>整合性の評価結果のみで体験者を断定しないこと。</li>
+      <li>所有者が特定できない場合は、未確定状態として記録すること。</li>
+    </ul>
+    <p>
+      未確定状態の記録については、追加情報による再照合を行うことができます。
+      ただし、追加情報が得られない場合には、
+      未確定状態を維持したまま管理することを妨げません。
+    </p>
+  </section>
+
+  <section class="paper">
+    <h2>関連資料</h2>
+    <ul>
+      <li><a class="text-link" href="../">REVERB：システム概要</a></li>
+      <li><a class="text-link" href="../development/">REVERBの開発経緯</a></li>
+      <li><a class="text-link" href="../../../archive/RVR-24-001/">RVR-24-001：再構成評価報告</a></li>
+    </ul>
+  </section>
+
+  <a class="text-link" href="../">← REVERB概要へ</a>
+</main>
+
+<footer><span>© IMCS<br>Institute for Memory and Cognitive Studies</span><span>研究所<br><a href="../../../about/">研究所について</a> / <a href="../../../about/research-fields/">研究領域</a> / <a href="../../../about/members/">研究員紹介</a></span><span>研究活動<br><a href="../../../activity/">研究活動</a> / <a href="../../../news/">お知らせ</a> / <a href="../../../archive/">公開アーカイブ</a></span><span>お問い合わせ<br><a href="../../../contact/">お問い合わせ</a> / <a href="../../../recruit/">研究員募集</a></span><span><a href="../../../privacy/">プライバシーポリシー</a></span></footer>
+
+</body>
+</html>

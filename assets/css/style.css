@@ -1,0 +1,505 @@
+ 
+@charset "UTF-8";
+
+/* ========================================
+   Base
+======================================== */
+
+:root {
+    --ink: #172638;
+    --muted: #667487;
+    --line: #d9e0e7;
+    --accent: #315b78;
+    --paper: #fff;
+    --bg: #f5f7f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.85;
+    font-size: 15px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   Header / Navigation
+======================================== */
+
+.site-header {
+    min-height: 76px;
+    padding: 16px clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    border-right: 1px solid var(--line);
+    padding-right: 14px;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 24px;
+    font-size: 13px;
+    color: #526174;
+}
+
+.site-header nav a:hover,
+.text-link:hover {
+    color: #7294ad;
+}
+
+
+/* ========================================
+   Layout
+======================================== */
+
+.hero,
+.page {
+    width: min(100% - 40px, 980px);
+    margin: 0 auto;
+}
+
+.hero {
+    padding: clamp(64px, 10vw, 130px) 0 90px;
+}
+
+.page {
+    padding: 72px 0 100px;
+}
+
+.eyebrow {
+    font: 11px/1.5 Arial, sans-serif;
+    letter-spacing: .18em;
+    color: var(--muted);
+    margin: 0 0 18px;
+}
+
+
+/* ========================================
+   Headings / Typography
+======================================== */
+
+.hero h1,
+.page h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 500;
+    letter-spacing: .06em;
+    line-height: 1.4;
+    margin: 0 0 26px;
+}
+
+.lead {
+    font-size: 17px;
+    line-height: 2;
+    color: #435469;
+    margin: 0 0 36px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 12px;
+    border-bottom: 1px solid #b8c7d2;
+    padding-bottom: 3px;
+}
+
+.note,
+.small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   Intro Section
+======================================== */
+
+.hero-rule {
+    height: 1px;
+    background: var(--line);
+    margin: 50px 0;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.intro-grid article {
+    padding: 0 0 24px;
+}
+
+.intro-grid h2 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 0 0 12px;
+}
+
+.intro-grid p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   Paper / Document
+======================================== */
+
+.paper {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: clamp(24px, 5vw, 48px);
+    margin: 36px 0 30px;
+}
+
+.paper h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 26px 0 12px;
+}
+
+.paper h2:first-child {
+    margin-top: 0;
+}
+
+.paper p {
+    margin: 0 0 18px;
+}
+
+.paper ul,
+.paper ol {
+    padding-left: 1.5em;
+}
+
+.paper li {
+    margin: .35em 0;
+}
+
+
+/* ========================================
+   Archive
+======================================== */
+
+.archive-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.archive-card {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+    transition: border-color .2s;
+}
+
+.archive-card:hover {
+    border-color: #8ca5b8;
+}
+
+.archive-card h2 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.archive-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+/* Hidden cards: JavaScriptのhidden属性を確実に反映 */
+.archive-card[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   Document Metadata
+======================================== */
+
+.doc-id,
+.doc-meta {
+    font-family: Arial, sans-serif;
+    letter-spacing: .08em;
+}
+
+.doc-id {
+    font-size: 11px;
+    color: var(--accent);
+}
+
+.doc-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 24px;
+}
+
+
+/* ========================================
+   Search
+======================================== */
+
+.search-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.search {
+    width: min(100%, 520px);
+    padding: 12px 14px;
+    border: 1px solid #cbd5de;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    border-radius: 0;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--accent);
+}
+
+.archive-foot {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 32px;
+}
+
+
+/* ========================================
+   Tables
+======================================== */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    width: 28%;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+
+
+/* ========================================
+   System Terminal
+======================================== */
+
+.terminal,
+.system-terminal {
+    background: #111b26;
+    color: #cbd6df;
+    padding: 24px;
+    overflow: auto;
+    margin: 24px 0;
+    border: 1px solid #26394b;
+    font: 12px/1.9 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.terminal pre {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* System Log */
+.system-terminal p {
+    margin: 0;
+    padding: 2px 0;
+    line-height: 1.9;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Warning */
+.system-terminal .log-warning {
+    color: #e6b85c;
+}
+
+/* Error */
+.system-terminal .log-error {
+    color: #e47c7c;
+}
+
+/* Success */
+.system-terminal .log-success {
+    color: #8bc7a0;
+}
+
+.system-page h1 {
+    font-size: 32px;
+}
+
+
+/* ========================================
+   Final Page
+======================================== */
+
+.final-page {
+    max-width: 800px;
+}
+
+.final-page .paper {
+    text-align: center;
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.final-page .terminal {
+    text-align: left;
+}
+
+.final-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+
+/* ========================================
+   Miscellaneous
+======================================== */
+
+blockquote {
+    margin: 28px 0;
+    padding: 14px 22px;
+    border-left: 2px solid #aebdca;
+    color: #536477;
+    font-size: 14px;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    margin: 22px 0;
+}
+
+
+/* ========================================
+   Footer
+======================================== */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 24px clamp(20px, 5vw, 72px);
+    border-top: 1px solid var(--line);
+    background: #fff;
+    color: #8792a0;
+    font: 10px/1.9 Arial, "Yu Gothic", Meiryo, sans-serif;
+    letter-spacing: .04em;
+}
+
+footer a {
+    color: inherit;
+}
+
+footer a:hover {
+    color: #7294ad;
+}
+
+
+/* ========================================
+   Responsive / Mobile
+======================================== */
+
+@media (max-width: 680px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .site-header nav {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .intro-grid,
+    .archive-list {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .page {
+        padding-top: 48px;
+    }
+
+    .paper {
+        padding: 24px 20px;
+    }
+
+    .final-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 6px;
+    }
+}

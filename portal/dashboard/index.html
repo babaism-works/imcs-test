@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職員専用ポータル | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-document-data.js"></script>
+  <script defer src="../assets/js/portal-mail-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+<meta name="robots" content="noindex"></head>
+<body>
+  <div id="dashboard" data-page="dashboard" hidden>
+      <main class="dashboard-main">
+        <h1>職員専用ポータル</h1>
+        <section class="dashboard-card" aria-labelledby="profile-title">
+          <h2 id="profile-title">職員情報</h2>
+          <p id="greeting" class="greeting"></p>
+          <dl class="profile">
+            <div><dt>職員氏名</dt><dd id="name"></dd></div>
+            <div><dt>役職</dt><dd id="role"></dd></div>
+            <div><dt>REVERB担当区分</dt><dd id="assignment"></dd></div>
+          </dl>
+        </section>
+        <div class="dashboard-grid">
+          <section class="dashboard-card"><h2>研究所からのお知らせ</h2><ul id="notices" class="entries"></ul><a href="../notices/">すべてのお知らせ</a></section>
+          <section class="dashboard-card"><h2>最近参照した資料</h2><ul id="recent" class="entries"></ul></section>
+          <section class="dashboard-card"><h2>未読メール</h2><p id="unread" class="metric"></p><a href="../mail/">内部メールを開く</a></section>
+          <section class="dashboard-card"><h2>担当プロジェクト</h2><p id="project" class="metric"></p></section>
+        </div>
+        <p class="system-status"><span aria-hidden="true"></span>システム稼働状況：<strong id="system-status"></strong></p>
+      </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>

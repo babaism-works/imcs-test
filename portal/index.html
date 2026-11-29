@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職員専用ポータル | IMCS</title>
+  <link rel="stylesheet" href="assets/css/portal.css">
+  <script defer src="assets/js/portal-progress.js"></script>
+  <script defer src="assets/js/portal-auth.js"></script>
+  <script defer src="assets/js/portal-hints.js"></script>
+  <script defer src="assets/js/portal-dev.js"></script>
+<meta name="robots" content="noindex"></head>
+<body>
+  <a class="skip-link" href="#portal-main">本文へ移動</a>
+  <header><a href="../"><span class="mark">IMCS</span><span>記憶情報科学研究所<small lang="en">Institute of Memory and Cognitive Science</small></span></a></header>
+  <main id="portal-main" tabindex="-1">
+    <section class="panel" aria-labelledby="heading">
+      <h1 id="heading">職員専用ポータル</h1>
+      <form id="login">
+        <label for="employee">職員ID</label>
+        <input id="employee" required autocomplete="off" autocapitalize="none" spellcheck="false">
+        <label for="code">認証コード</label>
+        <input id="code" type="password" required autocomplete="off">
+        <p id="notice" role="status" hidden></p>
+        <button type="submit">ログイン</button>
+      </form>
+      <details><summary>ログインできない場合</summary><p>職員IDと認証コードを確認して、もう一度入力してください。</p></details>
+      <p class="muted">このポータルはフィクションのゲーム画面です。実際の認証情報は入力しないでください。</p>
+      <button id="reset" class="secondary" type="button" hidden>テスト用状態リセット</button>
+      <section id="portal-dev" hidden aria-label="開発用の進行状態">
+        <h2>開発用の進行状態</h2>
+        <button id="portal-dev-refresh" class="secondary" type="button">状態を更新</button>
+        <pre id="portal-state" tabindex="0" aria-label="現在の保存状態"></pre>
+        <h2>段階ヒント</h2>
+        <div id="portal-dev-hints"></div>
+      </section>
+    </section>
+    <noscript>ポータルの利用にはJavaScriptが必要です。</noscript>
+  </main>
+  <footer>© 2024 Institute of Memory and Cognitive Science</footer>
+</body>
+</html>

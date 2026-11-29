@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究資料 | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-document-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-document-ui.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+<meta name="robots" content="noindex"></head>
+<body>
+  <div id="dashboard" data-page="documents" hidden>
+    <main class="dashboard-main">
+      <h1>研究資料</h1>
+      <section id="document-index" class="dashboard-card" aria-label="研究資料の検索">
+        <div class="directory-filters document-filters">
+          <label for="document-query">検索<input id="document-query" type="search" placeholder="資料名・管理番号・作成者・本文"></label>
+          <label for="document-category">資料区分<select id="document-category"><option value="">すべての区分</option></select></label>
+          <label for="document-sort">並び順<select id="document-sort"><option value="date">作成日（新しい順）</option><option value="title">資料名順</option></select></label>
+        </div>
+        <p id="document-count" role="status"></p>
+        <ul id="document-results" class="entries document-results"></ul>
+      </section>
+      <section id="document-detail" class="dashboard-card document-detail" aria-labelledby="document-heading" hidden>
+        <a href="./">一覧に戻る</a>
+        <h2 id="document-heading"></h2>
+        <div id="document-content"></div>
+      </section>
+    </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>職員名簿 | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+<meta name="robots" content="noindex"></head>
+<body>
+  <div id="dashboard" data-page="directory" hidden>
+    <main class="dashboard-main">
+      <h1>職員名簿</h1>
+      <p>REVERB関連職員の名簿です。</p>
+      <section class="dashboard-card" aria-label="職員検索">
+        <div class="directory-filters">
+          <label for="staff-search">職員検索<input id="staff-search" type="search" placeholder="氏名・職員ID・所属・専門分野"></label>
+          <label for="staff-department">所属部署<select id="staff-department"><option value="">すべての部署</option></select></label>
+        </div>
+        <p id="staff-count" role="status"></p>
+        <div id="staff-results"></div>
+      </section>
+    </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>
