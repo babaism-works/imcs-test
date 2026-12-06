@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>記録整合性照合結果 | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../../assets/js/arg-environment.js"></script>
+  <script defer src="../../assets/js/record-reference.js"></script>
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-record-check.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+</head>
+<body>
+  <div id="dashboard" data-page="record-check" hidden>
+    <main class="dashboard-main">
+      <article class="dashboard-card document-detail">
+        <h1>記録整合性照合結果</h1>
+        <dl class="record-detail">
+          <dt>照合対象</dt><dd>研究員紹介</dd>
+          <dt>参照元</dt><dd>保存記録</dd>
+          <dt>処理状態</dt><dd>完了</dd>
+          <dt>照合結果</dt><dd id="record-result"></dd>
+        </dl>
+        <section aria-labelledby="record-detail-title">
+          <h2 id="record-detail-title">照合結果詳細</h2>
+          <p id="record-detail-text"></p>
+        </section>
+        <div id="record-supplement"></div>
+        <template id="record-supplement-template">
+          <section aria-labelledby="record-supplement-title">
+            <h2 id="record-supplement-title">補足記録</h2>
+            <p>照合対象に含まれない記録については、存在の有無を判定していない。</p>
+          </section>
+        </template>
+        <details id="record-saved" class="record">
+          <summary>保存済み照合記録</summary>
+          <dl class="record-detail">
+            <dt>照合対象</dt><dd>研究員紹介</dd>
+            <dt>照合結果</dt><dd>不一致</dd>
+          </dl>
+          <p id="record-saved-text"></p>
+        </details>
+        <p><a href="../history/">資料参照履歴へ戻る</a></p>
+      </article>
+    </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>

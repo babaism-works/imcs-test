@@ -450,13 +450,13 @@ const fallbackDocumentHistory = new Map();
 
 function portalDocumentHistory(account) {
   if (fallbackDocumentHistory.has(account)) return fallbackDocumentHistory.get(account);
-  return portalStringList(readPortalJSON(documentHistoryPrefix + account));
+  return portalStringList(readPortalJSON(portalKey("document-history:" + account)));
 }
 
 function recordPortalDocumentView(account, id) {
   const history = [id, ...portalDocumentHistory(account).filter((previous) => previous !== id)].slice(0, 30);
   try {
-    localStorage.setItem(documentHistoryPrefix + account, JSON.stringify(history));
+    writePortalStorage(portalKey("document-history:" + account), JSON.stringify(history));
     fallbackDocumentHistory.delete(account);
   } catch {
     fallbackDocumentHistory.set(account, history);

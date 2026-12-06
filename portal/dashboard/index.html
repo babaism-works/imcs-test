@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>職員専用ポータル | IMCS</title>
   <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../../assets/js/arg-environment.js"></script>
   <script defer src="../assets/js/portal-progress.js"></script>
   <script defer src="../assets/js/portal-data.js"></script>
   <script defer src="../assets/js/portal-document-data.js"></script>
@@ -27,7 +28,11 @@
         </section>
         <div class="dashboard-grid">
           <section class="dashboard-card"><h2>研究所からのお知らせ</h2><ul id="notices" class="entries"></ul><a href="../notices/">すべてのお知らせ</a></section>
-          <section class="dashboard-card"><h2>最近参照した資料</h2><ul id="recent" class="entries"></ul></section>
+          <section class="dashboard-card">
+            <h2>最近参照した資料</h2>
+            <ul id="recent" class="entries"></ul>
+            <a href="../history/">資料参照履歴</a>
+          </section>
           <section class="dashboard-card"><h2>未読メール</h2><p id="unread" class="metric"></p><a href="../mail/">内部メールを開く</a></section>
           <section class="dashboard-card"><h2>担当プロジェクト</h2><p id="project" class="metric"></p></section>
         </div>

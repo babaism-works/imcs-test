@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>記録の保存 | IMCS</title>
+  <link rel="stylesheet" href="../../portal/assets/css/portal.css">
+  <link rel="stylesheet" href="../preservation.css">
+  <script defer src="../../assets/js/arg-environment.js"></script>
+  <script defer src="../../portal/assets/js/portal-progress.js"></script>
+  <script defer src="../preservation.js"></script>
+</head>
+<body class="preservation">
+  <main class="preservation-panel">
+    <p class="preservation-label" lang="en">IMCS / RECORD PRESERVATION</p>
+    <h1>記録の保存</h1>
+    <div id="preservation-unavailable">
+      <p>現在、保存処理を利用できません。研究所の公開資料を引き続き参照できます。</p>
+      <noscript><p>保存処理の表示にはJavaScriptが必要です。</p></noscript>
+    </div>
+    <section id="preservation-form" hidden aria-label="処理の選択">
+      <dl class="preservation-meta">
+        <div><dt>処理対象：</dt><dd>照合結果の異なる記録</dd></div>
+        <div><dt>照合状態：</dt><dd>未確定</dd></div>
+      </dl>
+      <p>照合結果の異なる記録が残されています。</p>
+      <fieldset>
+        <legend>これらの記録をどのように扱いますか。</legend>
+        <label><input type="radio" name="preservation-choice"> 双方の記録を保存する</label>
+        <label><input type="radio" name="preservation-choice"> 照合結果を未確定のまま保存する</label>
+        <label><input type="radio" name="preservation-choice"> 判断を保留する</label>
+      </fieldset>
+      <p id="preservation-message" aria-live="polite"></p>
+      <button id="preservation-confirm" type="button" disabled>調査を終了する</button>
+    </section>
+    <section id="preservation-completed" hidden aria-label="確定済みの処理">
+      <p>処理は確定済みです。</p>
+      <a href="../closing/">記録を確認する</a>
+    </section>
+    <nav class="preservation-links" aria-label="資料への移動">
+      <a id="preservation-note" href="../../portal/legacy/workspace/?id=INT-08" hidden>調査メモへ戻る</a>
+      <a href="../../archive/">公開アーカイブへ</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -137,6 +137,13 @@ const asakuraFiles = [
     id: "INT-08", title: "photo_check.txt", subtitle: "集合写真に関する確認メモ", kind: "notes",
     created: "2020-09-07", updated: "2020-09-24", eyebrow: "ASAKURA_Y / PERSONAL NOTES",
     note: "保存時点の内容を表示しています。",
+    images: [{
+      href: "../../../assets/images/lobby-photo-20191018.jpg",
+      label: "2019年10月18日の研究所職員集合写真",
+      caption: "2019.10.18",
+      width: 1448,
+      height: 1086
+    }],
     sections: [
       { heading: "2020/09/07", body: `過去の写真を整理していたところ、2019年10月18日の集合写真について、保存されている画像と研究所で使用されている画像に相違があることに気付いた。
 

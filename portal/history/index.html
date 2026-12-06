@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>資料参照履歴 | IMCS</title>
+  <link rel="stylesheet" href="../assets/css/portal.css">
+  <script defer src="../../assets/js/arg-environment.js"></script>
+  <script defer src="../assets/js/portal-progress.js"></script>
+  <script defer src="../assets/js/portal-data.js"></script>
+  <script defer src="../assets/js/portal-document-data.js"></script>
+  <script defer src="../assets/js/portal-ui.js"></script>
+  <script defer src="../assets/js/portal-history.js"></script>
+  <script defer src="../assets/js/portal-auth.js"></script>
+</head>
+<body>
+  <div id="dashboard" data-page="history" hidden>
+    <main class="dashboard-main">
+      <h1>資料参照履歴</h1>
+      <p>資料の参照状況およびセッション内の操作記録を確認できます。</p>
+      <div class="portal-history">
+        <section class="dashboard-card" aria-labelledby="history-recent-title">
+          <h2 id="history-recent-title">最近参照した資料</h2>
+          <p id="history-empty">参照履歴はありません。</p>
+          <ul id="history-recent" class="entries"></ul>
+        </section>
+        <section class="dashboard-card" aria-labelledby="history-operations-title">
+          <h2 id="history-operations-title">セッション内の操作記録</h2>
+          <dl class="profile">
+            <div><dt>対象</dt><dd>現在のセッション</dd></div>
+            <div><dt>職員ID</dt><dd id="history-account"></dd></div>
+          </dl>
+          <table class="portal-content-table portal-operation-table" aria-labelledby="history-operations-title">
+            <thead>
+              <tr><th scope="col">経過時間</th><th scope="col">対象</th><th scope="col">操作</th></tr>
+            </thead>
+            <tbody id="history-operations"></tbody>
+          </table>
+          <section id="members-copy" class="portal-reference-copy" aria-labelledby="members-copy-title" hidden>
+            <h3 id="members-copy-title">参照時の控え</h3>
+            <dl class="profile"><div><dt>対象</dt><dd>研究員紹介</dd></div></dl>
+            <div id="members-copy-text"></div>
+            <h4>関連記録</h4>
+            <p><a href="../record-check/">記録整合性照合結果</a></p>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+  <noscript>ポータルの表示にはJavaScriptが必要です。</noscript>
+</body>
+</html>

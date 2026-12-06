@@ -1,0 +1,23 @@
+a.work-share[hidden] { display: none; }
+
+.thanks-screen a.work-share,
+.closing-credits a.work-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding: .45rem 1rem;
+  border: 1px solid #60717f;
+  border-radius: .25rem;
+  color: #c9d8e4;
+  font: 400 .875rem/1.5 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.thanks-screen a.work-share[hidden],
+.closing-credits a.work-share[hidden] { display: none; }
+
+a.work-share:hover { background: #18232d; }
+a.work-share:focus-visible { outline: 2px solid #9cbedd; outline-offset: 4px; }

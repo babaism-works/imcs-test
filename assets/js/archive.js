@@ -1,5 +1,6 @@
 
 (() => {
+  recordReference.assignFromUrl();
   const input = document.getElementById('archive-search');
   const cards = [...document.querySelectorAll('.archive-card')];
   const empty = document.getElementById('no-results');

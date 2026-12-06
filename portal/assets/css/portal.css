@@ -105,7 +105,43 @@ header :focus-visible { outline-color: #9bd8e8; }
 .document-detail h2 { margin-top: 1rem; }
 .document-detail .record-detail { padding-inline: 0; }
 .document-detail p { line-height: 1.75; }
+.portal-history {
+  display: grid;
+  gap: 1rem;
+}
+
+.portal-operation-table {
+  margin-top: 1rem;
+}
+
+.portal-operation-table thead th:first-child { width: 7rem; }
+.portal-operation-table td:first-child { white-space: nowrap; }
+
+.portal-copy-toggle {
+  display: block;
+  width: auto;
+  text-align: start;
+  padding: .25rem 0;
+  border: 0;
+  color: #184d70;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.portal-reference-copy {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d1dce4;
+}
+
+.portal-reference-copy h3 { margin: 0 0 .75rem; font-size: 1rem; }
+.portal-reference-copy h4 { margin: 1rem 0 .35rem; }
+.portal-reference-copy p { margin: 0 0 .75rem; }
+
 @media (max-width: 800px) {
+  .portal-operation-table thead th:first-child { width: 6.25rem; }
   .portal-layout, .dashboard-grid, .directory-filters, .document-filters { grid-template-columns: minmax(0, 1fr); }
   .portal-layout { grid-template-rows: auto 1fr; }
   .directory-filters { gap: .35rem; }

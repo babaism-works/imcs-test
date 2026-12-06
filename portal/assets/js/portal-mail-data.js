@@ -573,21 +573,19 @@ function portalInbox(account) {
 const portalReadFallback = new Set();
 
 function readPortalMail(account, mail) {
-  const key = mailReadPrefix + account + "." + mail.id;
-  try {
-    return mail.initiallyRead || portalReadFallback.has(key) || localStorage.getItem(key) === "1";
-  } catch {
-    return mail.initiallyRead || portalReadFallback.has(key);
-  }
+  const reference = account + ":" + mail.id;
+  return mail.initiallyRead || portalReadFallback.has(reference) ||
+    readPortalStorage(portalKey("mail-read:" + reference)) === "1";
 }
 
 function markPortalMailRead(account, mail) {
-  const key = mailReadPrefix + account + "." + mail.id;
-  if (readPortalStorage(key) === "1" || portalReadFallback.has(key)) return;
+  const reference = account + ":" + mail.id;
+  const key = portalKey("mail-read:" + reference);
+  if (readPortalStorage(key) === "1" || portalReadFallback.has(reference)) return;
   try {
-    localStorage.setItem(key, "1");
+    writePortalStorage(key, "1");
   } catch {
     // The current page can still retain read state with storage disabled.
-    portalReadFallback.add(key);
+    portalReadFallback.add(reference);
   }
 }

@@ -458,6 +458,29 @@ footer a:hover {
 }
 
 
+.members-revised .members-profile-detail {
+    display: none;
+}
+
+.staff-photo {
+    margin: 0;
+    width: min(100%, calc(100vw - 6rem), 720px);
+}
+
+.staff-photo a {
+    display: block;
+}
+
+.staff-photo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.staff-photo figcaption {
+    margin-top: .5rem;
+}
+
 /* ========================================
    Responsive / Mobile
 ======================================== */

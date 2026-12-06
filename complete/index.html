@@ -7,6 +7,10 @@
   <meta name="robots" content="noindex, nofollow">
   <title>調査終了 | Babaism Works</title>
   <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="work-share.css">
+  <script defer src="work-share.js"></script>
+  <script src="../assets/js/arg-environment.js"></script>
+  <script src="../portal/assets/js/portal-progress.js"></script>
 
   <style>
     /* このページ専用 */
@@ -163,6 +167,18 @@
       letter-spacing: 0.16em;
     }
 
+    .reinvestigation {
+      margin: 40px auto 0;
+      color: #a8b4bf;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .reinvestigation a {
+      color: #c9d8e4;
+      text-underline-offset: .2em;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -240,6 +256,13 @@
         THANK YOU FOR PLAYING
       </div>
 
+      <a class="work-share" data-work-share hidden target="_blank" rel="noopener noreferrer">作品を共有する</a>
+
+      <aside class="reinvestigation">
+        <p>まだ気になる記録があれば、研究所の公開資料をたどることができます。</p>
+        <a href="../research/related/">研究所の公開資料へ</a>
+      </aside>
+
     </section>
 
   </main>
@@ -262,6 +285,9 @@
 
       requestAnimationFrame(() => {
         thanks.classList.add("visible");
+        if (typeof setPortalMilestone === "function") {
+          setPortalMilestone("flags", basicCreditsFlag);
+        }
       });
 
       blackout.classList.remove("active");

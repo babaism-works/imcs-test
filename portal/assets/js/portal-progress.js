@@ -1,19 +1,38 @@
 "use strict";
 
-const sessionKey = "imcs.portal.session.v1";
-const progressKey = "imcs.portal.progress.v1";
-const discoveryKey = "imcs.portal.discovery.v1";
-const mailReadPrefix = "imcs.portal.mail-read.v1.";
-const documentHistoryPrefix = "imcs.portal.document-history.v1.";
-const legacyUnlockKey = "imcs.portal.legacy.asakura.unlocked.v1";
-const legacyHistoryKey = "imcs.portal.legacy.asakura.history.v1";
+const sessionKey = portalKey("session");
+const discoveryKey = portalKey("discovery");
+const mailReadPrefix = portalKey("mail-read:");
+const documentHistoryPrefix = portalKey("document-history:");
+const legacyUnlockKey = portalKey("legacy:asakura:unlocked");
+const legacyHistoryKey = portalKey("legacy:asakura:history");
+const basicCreditsFlag = "basic-credits-shown";
+const recordPreservationFlag = "record-preservation-confirmed";
+
+function portalKey(suffix) {
+  return globalThis.argEnvironment?.key(suffix) ?? null;
+}
+
+function portalDevelopmentRequested() {
+  return globalThis.argEnvironment?.developmentRequested() ?? false;
+}
 
 function readPortalStorage(key, scope = "local") {
+  if (!key) return null;
   try {
     return (scope === "session" ? sessionStorage : localStorage).getItem(key);
   } catch {
     return null;
   }
+}
+
+function writePortalStorage(key, value, scope = "local") {
+  if (!key) throw new Error("Storage is unavailable for this placement.");
+  (scope === "session" ? sessionStorage : localStorage).setItem(key, value);
+}
+
+function removePortalSession() {
+  if (sessionKey) sessionStorage.removeItem(sessionKey);
 }
 
 function readPortalJSON(key) {
@@ -29,8 +48,9 @@ const portalStringList = (value) => Array.isArray(value)
   : [];
 
 function portalStoredMail(account) {
+  if (!mailReadPrefix) return [];
   try {
-    const prefix = mailReadPrefix + account + ".";
+    const prefix = mailReadPrefix + account + ":";
     return Object.keys(localStorage)
       .filter((key) => key.startsWith(prefix) && readPortalStorage(key) === "1")
       .map((key) => key.slice(prefix.length));
@@ -59,7 +79,7 @@ function setPortalMilestone(type, id) {
 
 function writePortalProgress(state) {
   try {
-    localStorage.setItem(discoveryKey, JSON.stringify(state));
+    writePortalStorage(discoveryKey, JSON.stringify(state));
     return true;
   } catch {
     return false;
@@ -72,7 +92,7 @@ function portalStateSnapshot(accountIds = []) {
     account: accountIds.includes(current) ? current : null,
     accounts: Object.fromEntries(accountIds.map((id) => [id, {
       openedMail: portalStoredMail(id),
-      documents: portalStringList(readPortalJSON(documentHistoryPrefix + id))
+      documents: portalStringList(readPortalJSON(portalKey("document-history:" + id)))
     }])),
     legacyUnlocked: readPortalStorage(legacyUnlockKey) === "1",
     legacyDocuments: portalStringList(readPortalJSON(legacyHistoryKey)),
@@ -103,9 +123,14 @@ function matchesPortalCondition(condition, state) {
   }
 }
 
+function canPrepareRecordPreservation(state) {
+  return state.legacyUnlocked && state.legacyDocuments.includes("INT-08");
+}
+
 function resetPortalState() {
-  sessionStorage.removeItem(sessionKey);
-  for (const key of [progressKey, discoveryKey, legacyUnlockKey, legacyHistoryKey]) localStorage.removeItem(key);
+  if (!portalDevelopmentRequested()) return;
+  removePortalSession();
+  for (const key of [discoveryKey, legacyUnlockKey, legacyHistoryKey]) localStorage.removeItem(key);
   for (const key of Object.keys(localStorage)) {
     if (key.startsWith(mailReadPrefix) || key.startsWith(documentHistoryPrefix)) localStorage.removeItem(key);
   }

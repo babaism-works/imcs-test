@@ -79,6 +79,8 @@ function renderPortalPage(id) {
   portalElement("header-name").textContent = staff.name;
   if (portalPage === "dashboard") renderPortalHome(id, staff);
   if (portalPage === "mail") renderPortalMail(id);
+  if (portalPage === "history") renderPortalHistory(id);
+  if (portalPage === "record-check") renderPortalRecordCheck();
   if (portalPage === "documents" || portalPage === "archive") renderPortalDocuments(id);
 }
 

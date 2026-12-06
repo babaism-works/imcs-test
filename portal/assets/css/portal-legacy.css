@@ -21,6 +21,9 @@
 .legacy-card blockquote { margin: .75rem 0 1rem; padding-inline-start: 1rem; border-inline-start: 3px solid #bdccd8; }
 .legacy-section { margin-block: 1.4rem; }
 .legacy-card img { display: block; max-width: 100%; height: auto; }
+.legacy-photo { margin: 1rem 0 0; width: min(100%, calc(100vw - 6rem), 720px); }
+.legacy-photo a { display: block; }
+.legacy-photo figcaption { margin-top: .5rem; }
 @media (max-width: 700px) {
   .legacy-layout { grid-template-columns: minmax(0, 1fr); }
   .legacy-layout nav { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #d1dce4; }

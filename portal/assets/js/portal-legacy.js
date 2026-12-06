@@ -2,7 +2,7 @@
 
 // Standalone game gate for a saved workspace, not a staff login.
 const params = new URLSearchParams(location.search);
-const development = params.get("dev") === "1";
+const development = portalDevelopmentRequested();
 const legacyForm = document.getElementById("legacy-unlock");
 const workspace = document.getElementById("legacy-workspace");
 const legacyReturn = document.getElementById("legacy-return");
@@ -43,7 +43,7 @@ if (legacyForm) {
       return;
     }
     try {
-      localStorage.setItem(legacyUnlockKey, "1");
+      writePortalStorage(legacyUnlockKey, "1");
       location.href = legacyUrl("workspace/");
     } catch {
       message.textContent = "解除状態を保存できません。ブラウザの保存設定を確認してください。";
@@ -100,7 +100,7 @@ function recordLegacyView(id) {
   try {
     const previous = portalStringList(readPortalJSON(legacyHistoryKey));
     const history = [id, ...previous.filter((entry) => entry !== id)];
-    localStorage.setItem(legacyHistoryKey, JSON.stringify(history));
+    writePortalStorage(legacyHistoryKey, JSON.stringify(history));
   } catch {
     // The file remains readable if additional storage writes are blocked.
   }
@@ -188,8 +188,15 @@ function renderLegacyFile(content, file, files) {
     const picture = document.createElement("img");
     picture.src = image.href;
     picture.alt = image.label;
+    picture.width = image.width;
+    picture.height = image.height;
+    picture.loading = "lazy";
+    const figure = document.createElement("figure");
+    figure.className = "legacy-photo";
+    const caption = legacyText("figcaption", image.caption);
     link.append(picture);
-    card.append(link);
+    figure.append(link, caption);
+    card.append(figure);
   }
   if (file.attachments.length) {
     const list = document.createElement("ul");
@@ -212,8 +219,16 @@ function renderLegacyFile(content, file, files) {
   }
   const back = legacyText("a", `${legacyViews[file.kind]}の一覧へ戻る`);
   back.href = legacyUrl("./", { view: file.kind });
-  content.append(card, back);
+  content.append(card);
   recordLegacyView(file.id);
+  if (file.id === "INT-08" && canPrepareRecordPreservation(portalStateSnapshot())) {
+    const action = legacyText("a", "調査メモをまとめる");
+    action.href = "../../../complete/record/";
+    const navigation = document.createElement("p");
+    navigation.append(action);
+    content.append(navigation);
+  }
+  content.append(back);
 }
 
 function renderLegacyWorkspace() {
