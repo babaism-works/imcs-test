@@ -115,6 +115,7 @@
       story.append(byId("closing-story").content.cloneNode(true));
       if (typeof configureWorkShare === "function") configureWorkShare(story);
       closing.append(story);
+      if (typeof setupPostCredits === "function") setupPostCredits(story);
       if (location.hash) {
         document.getElementById(location.hash.slice(1))?.scrollIntoView();
       } else {

@@ -1,0 +1,64 @@
+#after-start, #after button {
+  font: inherit;
+  font-size: .85rem;
+  background: transparent;
+  color: #bfd0de;
+  border: 1px solid #405365;
+  border-radius: 3px;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  cursor: pointer;
+}
+#after-start { margin-top: 2rem; }
+#after-start:hover, #after button:hover { border-color: #aee2ff; }
+html:has(#after[open]) { overflow: hidden; }
+#after::backdrop { background: black; }
+#after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: #000;
+  color: #e5edf4;
+  overscroll-behavior: contain;
+}
+#after[open] { display: flex; flex-direction: column; }
+#after [hidden] { display: none; }
+.after-stage { margin: auto 0; padding: 2rem 6vw; }
+#after footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  padding: 1rem 0 max(1rem, env(safe-area-inset-bottom));
+  background: #000;
+}
+#after:has(#letter[hidden]):has(#incoming[hidden]):has(#teaser[hidden]) footer:not(:has(:focus-visible)) { opacity: 0; }
+#after:has(#letter:not([hidden])) { background: linear-gradient(155deg,#0b1e35,#050a10 75%); }
+#incoming p:first-child, #letter header, #teaser [lang] {
+  color: #aee2ff;
+  letter-spacing: .22em;
+  font-size: clamp(.68rem, 2vw, .8rem);
+}
+#letter { min-height: min(36rem, 68svh); max-width: 40rem; text-align: left; margin: auto; line-height: 1.9; }
+#letter header { border-bottom: 1px solid #34536b; padding-bottom: 1rem; }
+#letter header span { float: right; }
+#letter p:last-child { text-align: right; margin-top: 2rem; }
+#teaser h2 {
+  margin: 10vh auto;
+  color: #edf3f8;
+  font: 400 clamp(2rem, 10vw, 6rem)/1.5 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-shadow: 0 0 32px #9cbad54d;
+}
+#teaser span { display: block; font-size: .48em; letter-spacing: .48em; text-indent: .48em; }
+#teaser p { letter-spacing: .25em; }
+@media (prefers-reduced-motion: no-preference) {
+  #letter .appear, #incoming { animation: closing-appear .8s ease both; }
+  #teaser { animation: closing-appear 1.6s ease both; }
+}

@@ -10,6 +10,8 @@
   <script defer src="../../assets/js/arg-environment.js"></script>
   <script defer src="../../portal/assets/js/portal-progress.js"></script>
   <script defer src="../work-share.js"></script>
+  <link rel="stylesheet" href="post-credits.css">
+  <script defer src="post-credits.js"></script>
   <script defer src="../preservation.js"></script>
 </head>
 <body class="closing-page">
@@ -52,6 +54,37 @@
         <p>Babaism Works</p>
         <p class="closing-caption" lang="en">THANK YOU FOR PLAYING</p>
         <a class="work-share" data-work-share hidden target="_blank" rel="noopener noreferrer">作品を共有する</a>
+        <div><button id="after-start" hidden>クレジットを終える</button></div>
+        <dialog id="after" aria-label="クレジット後の演出">
+          <div class="after-stage">
+            <section id="incoming" hidden>
+              <p lang="en">INCOMING MESSAGE</p>
+              <p>送信者：真壁 慎一</p>
+            </section>
+            <article id="letter" hidden>
+              <header>IMCS <span>INCOMING MESSAGE</span></header>
+              <p>先日は、調査にご協力いただきありがとうございました。</p>
+              <p>あれから、MR-001とR-00について、改めて調査を続けています。</p>
+              <p>あと少しで、何かにたどり着けるような気がしています。</p>
+              <p>ただ、一つ気になることがあります。</p>
+              <p>私たちは、何かを見落としているのではなく、</p>
+              <p>何かを忘れているのではないでしょうか。</p>
+              <p>もう一度、皆さんのお力をお借りしたいと思っています。</p>
+              <p>準備が整い次第、ご連絡いたします。</p>
+              <p>記憶情報科学研究所　真壁 慎一</p>
+            </article>
+            <section id="teaser" hidden>
+              <p lang="en">BABAISM WORKS PRESENTS</p>
+              <h2>残響証明<span>真相編</span></h2>
+              <p>鋭意制作中</p>
+              <p lang="en">IN DEVELOPMENT</p>
+            </section>
+          </div>
+          <footer>
+            <button id="after-next">全文を表示</button>
+            <button id="after-end">スキップ</button>
+          </footer>
+        </dialog>
       </div>
     </section>
   </template>
