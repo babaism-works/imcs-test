@@ -44,10 +44,14 @@ html:has(#after[open]) { overflow: hidden; }
   letter-spacing: .22em;
   font-size: clamp(.68rem, 2vw, .8rem);
 }
-#letter { min-height: min(36rem, 68svh); max-width: 40rem; text-align: left; margin: auto; line-height: 1.9; }
+#letter { min-height: min(36rem, 68svh); max-width: 40rem; text-align: left; margin: auto; line-height: 1.8; }
 #letter header { border-bottom: 1px solid #34536b; padding-bottom: 1rem; }
 #letter header span { float: right; }
-#letter p:last-child { text-align: right; margin-top: 2rem; }
+#letter p { margin: 1.15em 0 0; }
+#letter .continuation { margin-top: .2em; }
+#letter .doubt, #letter .doubt + p { margin-top: 2.2em; }
+#letter .doubt + .doubt { margin-top: .9em; }
+#letter p:last-child { text-align: right; margin-top: 1.5em; }
 #teaser h2 {
   margin: 10vh auto;
   color: #edf3f8;
