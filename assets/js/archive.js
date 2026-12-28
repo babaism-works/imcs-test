@@ -8,6 +8,25 @@
 
   if (!input) return;
 
+  const extra = document.createElement('button');
+  extra.type = 'button';
+  extra.textContent = '検出した記録を開く';
+  extra.hidden = true;
+  count.after(extra);
+  const birthday = () => /^echo365$/i.test(input.value.trim());
+  const openExtra = () => {
+    if (!birthday()) return;
+    sessionStorage.setItem('imcs-test:echo365', '1');
+    location.assign('./extra/');
+  };
+  extra.addEventListener('click', openExtra);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && birthday()) {
+      event.preventDefault();
+      openExtra();
+    }
+  });
+
   const normalize = value =>
     value.toLocaleLowerCase().replace(/[\s　]+/g, ' ').trim();
 
@@ -32,7 +51,12 @@
       if (match) visible++;
     });
 
-    if (empty) empty.hidden = visible !== 0;
+    extra.hidden = !birthday();
+    if (empty) empty.hidden = visible !== 0 || !extra.hidden;
+    if (!extra.hidden) {
+      count.textContent = '対象記録を検出しました。';
+      return;
+    }
 
     if (count) {
       count.textContent = `${visible}件の資料を表示しています`;
