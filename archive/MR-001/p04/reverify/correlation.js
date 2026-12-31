@@ -68,15 +68,15 @@ export function correlation(view) {
   view.innerHTML = `<div class="mono">P04　/　CORRELATION ANALYSIS</div><h1>関連性解析</h1>
     <div class="panel cinema">
       <div id="brief"><h2>三評価系の照合準備が整いました</h2>
-        <p>約35秒の解析演出です。音声成分の波形は模式図です。無音でも検証結果を確認できます。</p>
+        <p>解析記録の再生時間は約35秒です。音声成分の波形は模式図です。音声をオフにしても検証結果を確認できます。</p>
         <button class="primary" id="start">関連性解析を開始</button></div>
       <div id="screen" hidden><div class="visual">${scene()}</div>
         <div id="caption"><strong class="mono"></strong><p></p></div>
         <progress max="35" value="0" aria-label="関連性解析の進捗"></progress></div>
       <div class="controls">
-        <label><input type="checkbox" id="sound" checked>効果音</label>
+        <label><input type="checkbox" id="sound" checked>再生音</label>
         <label><input type="checkbox" id="motion">動きを軽減</label>
-        <button id="skip">スキップして結果へ</button></div>
+        <button id="skip">解析結果を表示する</button></div>
       <p role="status"></p>
     </div>`;
   const one = selector => view.querySelector(selector);
@@ -164,7 +164,7 @@ export function correlation(view) {
       catch {
         if (stopped) return;
         if (context && context.state !== "closed") context.close();
-        one('[role="status"]').textContent = "効果音を読み込めないため無音で続けます。";
+        one('[role="status"]').textContent = "音声を読み込めませんでした。無音で再生を続けます。";
       }
     }
     if (stopped) return;

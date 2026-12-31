@@ -38,7 +38,7 @@ function issue(view, result) {
   for (const key of ["team","note"]) view.querySelector("#"+key).textContent = result[key] || "—";
   view.querySelector("#print").onclick = () => {
     try { window.print(); }
-    catch { view.querySelector('[role="status"]').textContent = "印刷を開けません。端末の印刷機能をお試しください。保存せずに先へ進めます。"; }
+    catch { view.querySelector('[role="status"]').textContent = "印刷を開けません。端末の印刷機能をお試しください。保存せずに真壁からのメッセージを確認できます。"; }
   };
   view.querySelector("h1").focus();
 }
@@ -51,9 +51,9 @@ export function report(view) {
     <h3>参照条件の比較</h3>${table([headings,...settings.map(comparison)])}
     <p>すべての有効な検証条件において、対象となる未対応出力が検出された。映像情報および行動情報を評価時の参照対象から除外した場合においても、高い感情評価が維持された。</p><h3>追加関連項目</h3><p>評価系間関連性解析の結果、個別評価記録には記載されていなかった関連項目が検出された。当該項目の関連性を支持する参照情報は、現時点では十分に特定できていない。</p>
     <p>追加関連項目の時間位置は未特定です。ただし、これらの結果は当該出力の発生源、実際の体験の存在、または記憶の所有者を特定するものではない。</p>
-    <a href="${url('correlation/')}">解析演出をもう一度見る</a></section>
+    <a href="${url('correlation/')}">解析記録を再生する</a></section>
     <form class="panel" autocomplete="off"><fieldset><legend>最終所見</legend>
-      <p>一つ選択してください。所見の正誤判定はありません。</p>
+      <p>検証結果に対する所見を一つ選択してください。</p>
       ${opinions.map((s,i)=>`<label class="radio"><input required name="choice" type="radio" value="${i}">${s}</label>`).join("")}
       <label>補足所見（任意・200文字以内）<textarea maxlength="200" rows="4" name="note" spellcheck="false"></textarea></label>
       <label>調査協力者名・チーム名（任意・60文字以内）<input type="text" maxlength="60" name="team" spellcheck="false"></label>
@@ -75,13 +75,9 @@ export function complete(view) {
     <div class="mono">IMCS　/　真壁 慎一</div><h1>追加検証への御礼</h1>
       <p>皆様</p>
       <p>追加検証の結果を確認いたしました。</p>
-      <p>時間、音声、感情。</p>
-      <p>それぞれの情報を個別に確認していたときには、見えていなかったものがありました。</p>
-      <p>皆様がそれぞれの情報を持ち寄ったことで、私たちは、その関連性を確認することができました。</p>
-      <p>残念ながら、それが何に由来するものなのか、現時点では分かっていません。</p>
-      <p>しかし、説明できないという理由だけで、その結果をなかったことにはしたくありません。</p>
-      <p>何が分かっていて、何がまだ分かっていないのか。</p>
-      <p>それを記録しておくことにも、意味があると考えています。</p>
+      <p>時間、音声、感情。それぞれの情報を個別に確認していたときには、見えていなかったものがありました。皆様がそれぞれの情報を持ち寄ったことで、私たちは、その関連性を確認することができました。</p>
+      <p>残念ながら、それが何に由来するものなのか、現時点では分かっていません。しかし、説明できないという理由だけで、その結果をなかったことにはしたくありません。</p>
+      <p>何が分かっていて、何がまだ分かっていないのか。それを記録しておくことにも、意味があると考えています。</p>
       <p>今回の検証結果と、皆様からいただいた所見は、大切に保管させていただきます。</p>
       <p>ご協力、本当にありがとうございました。</p>
       <p>記憶情報科学研究所<br>真壁 慎一</p>
@@ -90,6 +86,6 @@ export function complete(view) {
     <p>P04 REVERIFICATION PROTOCOL</p><h2>追加調査が完了しました。</h2>
     <p class="mono">${reportId}</p>
     <a class="action" href="${url('report/')}">検証結果書を確認する</a>
-    <a class="action" href="${url('correlation/')}">解析演出をもう一度見る</a>
+    <a class="action" href="${url('correlation/')}">解析記録を再生する</a>
     <a class="action" href="${url('../../../')}">公開アーカイブに戻る</a></section>`;
 }

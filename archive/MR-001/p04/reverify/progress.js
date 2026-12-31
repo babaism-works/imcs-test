@@ -28,7 +28,7 @@ export function save(key, value) {
     return true;
   } catch {
     const alert = document.querySelector("#warning");
-    alert.textContent = "進行を保存できません。ブラウザーの空き容量・サイトデータの保存設定を確認して再試行してください。";
+    alert.textContent = "検証記録を保存できません。ブラウザーの空き容量・サイトデータの保存設定を確認して再試行してください。";
     alert.focus();
     return false;
   }

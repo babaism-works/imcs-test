@@ -51,8 +51,8 @@ p+h2,a+h2 {margin-top:1.7rem}
   box-shadow:0 14px 38px #0002;
 }
 .grid>*,fieldset {min-width:0}
-.letter p {color:#e1edf8;margin:1.2em 0;line-height:2}
-.letter p:last-child {text-align:right}
+.letter p {color:#e1edf8;margin:.8em 0;line-height:1.85}
+.letter p:last-child {margin:1.15em 0 0;text-align:right}
 .card {display:flex;gap:.25em;flex-direction:column;text-decoration:none;padding:1rem 1.35rem;margin:.7rem 0;border-left:3px solid var(--blue)}
 .card strong {color:white}
 .card:hover {border-color:var(--ice);background:#153954}

@@ -140,7 +140,7 @@ function primaryResult(target, type, index) {
   target.innerHTML = `<div class="mono">PRIMARY ANALYSIS COMPLETE</div>
     <h2 tabindex="-1">抽出結果</h2><strong>${result}</strong>
     <h3>${type.tableName}</h3>${table(type.table)}<p>${extra}</p>
-    <p>元の解析値・抽出結果・追加照合資料を統合担当に共有してください。兼任する場合は下の「担当切替」から別の解析へ進めます。</p>
+    <p>元の解析値・抽出結果・追加照合資料を統合担当者に共有してください。</p>
     <button id="copy">共有用テキストをコピー</button><p role="status"></p>
     <details><summary>共有内容を確認・手動コピー</summary><textarea readonly rows="9" aria-label="共有内容"></textarea></details>
     <a class="action" href="${url('integration/')}">統合検証へ →</a>`;
@@ -207,11 +207,11 @@ export function integration(view) {
   if (passed("integrated")) return result();
   view.innerHTML = `<div class="mono">CROSS REFERENCE</div><h1>評価系間統合検証</h1>
     <div class="grid"><section class="panel"><h2>検証対象の特定</h2>
-    <p>全担当の一次解析結果と追加照合資料を持ち寄り、各評価系の抽出条件と対応関係をすべて満たす組み合わせを特定してください。</p>
+    <p>三評価系の一次解析結果と追加照合資料を照合し、各評価系の抽出条件と対応関係をすべて満たす組み合わせを特定してください。</p>
     <p>時間情報は参照推定値に補正値を加えて再判定します。</p>
     <h3>この端末の一次解析</h3>
     ${roles.map((r,i)=>`<p><a href="${url('terminal/?role='+r)}">${data[i].title}　${passed(r)?'結果を確認':'解析へ'} ↗</a></p>`).join("")}
-    <p>共有を受けた代表者は、この端末で個別解析を行わずに入力できます。</p></section>
+    <p>他の端末で得られた解析結果も使用できます。</p></section>
     <form class="panel"><fieldset><legend>区分を選択</legend>
     ${data.map(d=>`<label>${d.title}<select><option value="">未選択</option>${d.rows.map(([id])=>`<option>${id}</option>`).join("")}</select></label>`).join("")}
     <button class="primary">統合照合を実行</button></fieldset><p role="status"></p></form></div>`;
@@ -249,9 +249,9 @@ export function verification(view) {
     const rows = historyRows();
     const count = rows.filter(r=>settings.includes(r.key)).length;
     view.querySelector("#runs").innerHTML = `<p class="mono">有効条件　${count}/4</p>
-      <progress max="4" value="${count}" aria-label="比較進捗"></progress>
+      <progress max="4" value="${count}" aria-label="検証済みの有効条件数"></progress>
       ${table([headings,...rows.map(row=>comparison(row.key))])}
-      <p>条件ごとの最新の検証を表示します。同じ条件の再検証は進捗に加算されません。</p>`;
+      <p>同一条件で再検証した場合は、最新の結果のみを表示します。</p>`;
     if (count===4) view.querySelector("#next").innerHTML = `<a class="action" href="${url('correlation/')}">関連性解析へ →</a>`;
   }
   refresh();
