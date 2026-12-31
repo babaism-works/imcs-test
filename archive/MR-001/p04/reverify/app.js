@@ -15,7 +15,7 @@ app.innerHTML = `<header><a class="identity" href="${url('./')}">
   <img src="${url('../../../../assets/images/imcs-mark.png')}" alt="IMCS" width="42" height="42">REVERB</a>
   <span class="mono">MR-001 / P04</span><a href="${archive}">公開アーカイブ ↗</a></header>
   <p id="warning" role="alert" tabindex="-1"></p>
-  <p id="sync" hidden>別のタブで検証記録が更新されました。<a href="">最新の状態を表示</a></p>
+  <p id="sync" role="status" hidden>検証記録が更新されました。<a href="">最新の記録を表示</a></p>
   <div id="view"></div><footer>IMCS　記憶情報科学研究所　／　SOURCE DATA : READ ONLY</footer>`;
 watch();
 const view = document.querySelector("#view");
@@ -31,8 +31,7 @@ function home() {
     <div class="mono">EXTERNAL VERIFICATION ENVIRONMENT</div>
     <h1>P04 再検証プロトコル</h1>
     <div class="mono meta"><span>TARGET : MR-001 / P04</span><span>SESSION TYPE : ADDITIONAL VERIFICATION</span>
-      <span>ACCESS LEVEL : LIMITED</span><span>SOURCE DATA : READ ONLY</span><span>STATUS : READY</span></div>
-    <p>本環境での操作によって、既存の再構成記録および原データが変更されることはありません。</p></div>
+      <span>ACCESS LEVEL : LIMITED</span><span>SOURCE DATA : READ ONLY</span><span>STATUS : READY</span></div></div>
     <div class="grid entry"><section class="panel letter"><div class="mono">IMCS　/　追加調査依頼</div>
         <p>外部調査協力者の皆様へ</p>
         <p>MR-001の観測点P04について、現在、追加検証を進めています。時間、音声、感情という異なる評価系において、同一の観測点で未対応出力が確認されています。</p>
@@ -42,19 +41,21 @@ function home() {
         <p>記憶情報科学研究所<br>真壁 慎一</p>
     </section>
     <section><h2>解析担当を選択</h2>
-    <p>統合検証には、三評価系の解析結果と追加照合資料を使用します。各解析画面の「担当切替」から別の評価系を選択できます。</p>
+    <p>統合検証には三評価系の解析結果と追加照合資料が必要です。</p>
     ${roles.map((r,i)=>`<a class="panel card" href="${url('terminal/?role='+r)}">
       <span class="mono">TERMINAL ${'ABC'[i]}　/　${channels[i]}</span>
       <strong>${names[i]}　${passed(r)?'結果を確認':'→'}</strong></a>`).join('')}
-    <h2>統合検証・記録の参照</h2>
-    <p>共有された解析結果から統合検証を開始できます。検証記録はこのブラウザーに保存され、他の端末とは同期されません。</p>
+    <h2>検証記録</h2>
     ${link(pages[current]+'/',steps[current])}
-    ${current ? `<p><a href="${url('integration/')}">統合照合結果から確認</a></p>` : ''}</section></div>`;
+    ${current ? `<p><a href="${url('integration/')}">統合照合結果</a></p>` : ''}</section></div>`;
 }
 
 if (required > current) {
   view.innerHTML = `<section class="panel"><h1>未完了の工程があります</h1>
-  <p>このブラウザーでは「${steps[current]}」が完了していません。別の端末から再開する場合は、共有された解析結果を再入力してください。</p>
+  <p>「${steps[current]}」の記録がありません。</p>
+  <details><summary>記録が見つからない場合</summary>
+    <p>前回と同じブラウザーで開いてください。別の端末では共有された解析結果を使い、統合検証から再開できます。</p>
+  </details>
   ${link(pages[current]+'/',steps[current]+'へ戻る')}</section>${switcher}`;
 } else if (page === "terminal") {
   if (roles.includes(role)) terminal(view, role);

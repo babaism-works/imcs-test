@@ -5,11 +5,31 @@ const reportId = "MR-001-P04-RV01";
 function issue(view, result) {
   document.title = reportId;
   const head = page => `<div class="rule"><strong>IMCS　／　REVERB</strong><span>${reportId}　　0${page} / 02</span></div>`;
-  view.innerHTML = `<div class="output"><p class="mono">REPORT ISSUED</p>
-    <h1 tabindex="-1">報告書を発行しました</h1>
-    <p>印刷画面で「PDFに保存」を選び、A4縦・標準倍率・ヘッダーとフッターなしで保存できます。ファイル名には文書番号 ${reportId} をお使いください。保存は任意です。</p>
-    <button id="print">印刷・PDF保存</button> <a class="action" href="${url('complete/')}">真壁からのメッセージへ →</a>
+  view.innerHTML = `<div class="output issue">
+    <section class="record" id="record" tabindex="-1" aria-labelledby="record-title">
+      <div class="issuer">
+        <img src="${url('../../../../assets/images/imcs-mark.png')}" alt="IMCS" width="48" height="48">
+        <div>記憶情報科学研究所<strong>REVERB研究部門</strong></div>
+        <div class="record-id">記録番号<strong>${reportId}</strong></div>
+      </div>
+      <h1 id="record-title">複合情報追加検証報告書</h1>
+      <div class="mono">ADDITIONAL CROSS-VERIFICATION REPORT</div>
+      <dl class="record-data">
+        <div><dt>検証対象</dt><dd>MR-001 ／ P04</dd></div>
+        <div><dt>検証状態</dt><dd class="verified">追加検証完了</dd></div>
+        <div><dt>発生源</dt><dd>未確定</dd></div>
+      </dl>
+      <div class="finding"><h2>調査協力者所見</h2>
+        <p>${opinions[result.choice]}</p></div>
+    </section>
+    <a class="action message" href="${url('complete/')}">真壁からのメッセージを確認する <span aria-hidden="true">→</span></a>
+    <div class="record-tools">
+      <button id="read-report" aria-expanded="false" aria-controls="report-pages">報告書全文を表示</button>
+      <button id="print"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>印刷・PDF保存</button>
+    </div>
     <p role="status"></p></div>
+    <div id="report-pages" class="collapsed">
     <article class="sheet">${head(1)}
       <h1>複合情報追加検証報告書</h1><strong>ADDITIONAL CROSS-VERIFICATION REPORT</strong>
       <p>発行元　記憶情報科学研究所 REVERB研究部門<br>責任者名　真壁 慎一</p>
@@ -33,14 +53,23 @@ function issue(view, result) {
       <p>調査協力者名・チーム名　<span id="team"></span></p>
       <p>所見　${opinions[result.choice]}</p><p>補足所見　<span id="note"></span></p>
     </article>
-    <div class="output"><a class="action" href="${url("complete/")}">真壁からのメッセージへ →</a></div>`;
+    <div class="output back"><a href="#record">記録概要に戻る ↑</a></div>
+    </div>`;
   // User text never passes through HTML parsing or URL parameters.
   for (const key of ["team","note"]) view.querySelector("#"+key).textContent = result[key] || "—";
+  const read = view.querySelector("#read-report");
+  read.onclick = () => {
+    const hidden = view.querySelector("#report-pages").classList.toggle("collapsed");
+    read.setAttribute("aria-expanded", String(!hidden));
+    read.textContent = hidden ? "報告書全文を表示" : "全文を閉じる";
+    if (!hidden) read.scrollIntoView({block:"start"});
+  };
   view.querySelector("#print").onclick = () => {
     try { window.print(); }
-    catch { view.querySelector('[role="status"]').textContent = "印刷を開けません。端末の印刷機能をお試しください。保存せずに真壁からのメッセージを確認できます。"; }
+    catch { view.querySelector('[role="status"]').textContent = "印刷を開けません。端末の印刷機能をお試しください。保存せずにメッセージを確認できます。"; }
   };
-  view.querySelector("h1").focus();
+  view.querySelector("#record").focus({preventScroll:true});
+  window.scrollTo(0, 0);
 }
 
 export function report(view) {
@@ -53,11 +82,12 @@ export function report(view) {
     <p>追加関連項目の時間位置は未特定です。ただし、これらの結果は当該出力の発生源、実際の体験の存在、または記憶の所有者を特定するものではない。</p>
     <a href="${url('correlation/')}">解析記録を再生する</a></section>
     <form class="panel" autocomplete="off"><fieldset><legend>最終所見</legend>
-      <p>検証結果に対する所見を一つ選択してください。</p>
       ${opinions.map((s,i)=>`<label class="radio"><input required name="choice" type="radio" value="${i}">${s}</label>`).join("")}
       <label>補足所見（任意・200文字以内）<textarea maxlength="200" rows="4" name="note" spellcheck="false"></textarea></label>
       <label>調査協力者名・チーム名（任意・60文字以内）<input type="text" maxlength="60" name="team" spellcheck="false"></label>
-      <p>確定した内容はこのブラウザーに保存し、外部には送信しません。共有端末では個人を特定できる情報を入力しないでください。</p>
+      <details class="privacy"><summary>入力情報の取り扱い（外部送信なし）</summary>
+        <p>確定した所見と氏名はこのブラウザーだけに保存されます。研究所への送信はありません。共有端末では個人を特定できる情報の入力をお控えください。</p>
+      </details>
       <button class="primary">所見を確定して報告書を発行</button>
     </fieldset></form></div>`;
   view.querySelector("form").onsubmit = event => {

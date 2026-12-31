@@ -140,9 +140,12 @@ function primaryResult(target, type, index) {
   target.innerHTML = `<div class="mono">PRIMARY ANALYSIS COMPLETE</div>
     <h2 tabindex="-1">抽出結果</h2><strong>${result}</strong>
     <h3>${type.tableName}</h3>${table(type.table)}<p>${extra}</p>
-    <p>元の解析値・抽出結果・追加照合資料を統合担当者に共有してください。</p>
-    <button id="copy">共有用テキストをコピー</button><p role="status"></p>
-    <details><summary>共有内容を確認・手動コピー</summary><textarea readonly rows="9" aria-label="共有内容"></textarea></details>
+    <p>統合担当者への共有項目<br>元の解析値・抽出結果・追加照合資料</p>
+    <div class="share-tools"><button id="copy" aria-label="共有内容をコピー">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="7" y="7" width="10" height="11" rx="1"/><path d="M4 13H2V2h10v2"/></svg>コピー</button>
+      <span role="status"></span></div>
+    <details><summary>共有内容</summary><textarea readonly rows="9" aria-label="共有内容"></textarea></details>
     <a class="action" href="${url('integration/')}">統合検証へ →</a>`;
   const area = target.querySelector("textarea");
   area.value = text;
@@ -167,7 +170,7 @@ export function terminal(view, role) {
     <p>T・S・EはP04内部の詳細解析区分です。番号が同じでも解析対象が同じとは限りません。</p>
     <div class="grid"><section class="panel"><h2>観測データ</h2>
     ${[plot,matrix,bars][index]()}${index===1?'':table([type.columns,...type.rows])}
-    <p class="hint">${["数値は正規化された解析指標であり、実際の時刻・経過時間ではありません。","成分の検出状態を示した模式図です。音声の再生はありません。","感情の主体や対象を特定するものではありません。"][index]}</p></section>
+    <p class="hint">${["数値は正規化された解析指標であり、実際の時刻・経過時間ではありません。","音声成分の検出状態を示す模式図です。","感情の主体や対象を特定するものではありません。"][index]}</p></section>
     <section class="panel" id="primary"></section></div>`;
   const target = view.querySelector("#primary");
   if (passed(role)) return primaryResult(target,type,index);
@@ -209,9 +212,9 @@ export function integration(view) {
     <div class="grid"><section class="panel"><h2>検証対象の特定</h2>
     <p>三評価系の一次解析結果と追加照合資料を照合し、各評価系の抽出条件と対応関係をすべて満たす組み合わせを特定してください。</p>
     <p>時間情報は参照推定値に補正値を加えて再判定します。</p>
-    <h3>この端末の一次解析</h3>
+    <h3>評価系別の一次解析</h3>
     ${roles.map((r,i)=>`<p><a href="${url('terminal/?role='+r)}">${data[i].title}　${passed(r)?'結果を確認':'解析へ'} ↗</a></p>`).join("")}
-    <p>他の端末で得られた解析結果も使用できます。</p></section>
+    </section>
     <form class="panel"><fieldset><legend>区分を選択</legend>
     ${data.map(d=>`<label>${d.title}<select><option value="">未選択</option>${d.rows.map(([id])=>`<option>${id}</option>`).join("")}</select></label>`).join("")}
     <button class="primary">統合照合を実行</button></fieldset><p role="status"></p></form></div>`;
@@ -240,7 +243,7 @@ export const comparison = key => [
 export const headings = ["映像","行動","時間","感情強度","出力"];
 export function verification(view) {
   view.innerHTML = `<div class="mono">REFERENCE CONDITIONS</div><h1>参照条件別追加検証</h1>
-    <p>既存の再構成出力の評価条件を切り替え、有効な4通りを比較してください。原データの変更や再構成処理のやり直しは行いません。</p>
+    <p>同じ再構成出力について、参照条件を変えて有効な4通りを比較してください。</p>
     <div class="grid"><section class="panel"><h2>検証履歴</h2><div id="runs"></div></section>
     <form class="panel"><fieldset><legend>参照条件</legend>
     ${["映像情報","行動情報","時間位置情報"].map(name=>`<label class="toggle">${name}<input type="checkbox" role="switch" checked><span aria-hidden="true"></span></label>`).join("")}
@@ -250,8 +253,7 @@ export function verification(view) {
     const count = rows.filter(r=>settings.includes(r.key)).length;
     view.querySelector("#runs").innerHTML = `<p class="mono">有効条件　${count}/4</p>
       <progress max="4" value="${count}" aria-label="検証済みの有効条件数"></progress>
-      ${table([headings,...rows.map(row=>comparison(row.key))])}
-      <p>同一条件で再検証した場合は、最新の結果のみを表示します。</p>`;
+      ${table([headings,...rows.map(row=>comparison(row.key))])}`;
     if (count===4) view.querySelector("#next").innerHTML = `<a class="action" href="${url('correlation/')}">関連性解析へ →</a>`;
   }
   refresh();
