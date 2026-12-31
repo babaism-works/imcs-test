@@ -5,31 +5,10 @@ const reportId = "MR-001-P04-RV01";
 function issue(view, result) {
   document.title = reportId;
   const head = page => `<div class="rule"><strong>IMCS　／　REVERB</strong><span>${reportId}　　0${page} / 02</span></div>`;
-  view.innerHTML = `<div class="output issue">
-    <section class="record" id="record" tabindex="-1" aria-labelledby="record-title">
-      <div class="issuer">
-        <img src="${url('../../../../assets/images/imcs-mark.png')}" alt="IMCS" width="48" height="48">
-        <div>記憶情報科学研究所<strong>REVERB研究部門</strong></div>
-        <div class="record-id">記録番号<strong>${reportId}</strong></div>
-      </div>
-      <h1 id="record-title">複合情報追加検証報告書</h1>
-      <div class="mono">ADDITIONAL CROSS-VERIFICATION REPORT</div>
-      <dl class="record-data">
-        <div><dt>検証対象</dt><dd>MR-001 ／ P04</dd></div>
-        <div><dt>検証状態</dt><dd class="verified">追加検証完了</dd></div>
-        <div><dt>発生源</dt><dd>未確定</dd></div>
-      </dl>
-      <div class="finding"><h2>調査協力者所見</h2>
-        <p>${opinions[result.choice]}</p></div>
-    </section>
-    <a class="action message" href="${url('complete/')}">真壁からのメッセージを確認する <span aria-hidden="true">→</span></a>
-    <div class="record-tools">
-      <button id="read-report" aria-expanded="false" aria-controls="report-pages">報告書全文を表示</button>
-      <button id="print"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>印刷・PDF保存</button>
+  view.innerHTML = `<div class="output issuer" tabindex="-1">
+      <strong>IMCS　／　REVERB研究部門</strong>
+      <span>追加検証完了</span>
     </div>
-    <p role="status"></p></div>
-    <div id="report-pages" class="collapsed">
     <article class="sheet">${head(1)}
       <h1>複合情報追加検証報告書</h1><strong>ADDITIONAL CROSS-VERIFICATION REPORT</strong>
       <p>発行元　記憶情報科学研究所 REVERB研究部門<br>責任者名　真壁 慎一</p>
@@ -53,22 +32,19 @@ function issue(view, result) {
       <p>調査協力者名・チーム名　<span id="team"></span></p>
       <p>所見　${opinions[result.choice]}</p><p>補足所見　<span id="note"></span></p>
     </article>
-    <div class="output back"><a href="#record">記録概要に戻る ↑</a></div>
+    <div class="output report-actions">
+      <button id="print"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>印刷・PDF保存</button>
+      <p role="status"></p>
+      <a class="action message" href="${url('complete/')}">真壁からのメッセージを確認する <span aria-hidden="true">→</span></a>
     </div>`;
   // User text never passes through HTML parsing or URL parameters.
   for (const key of ["team","note"]) view.querySelector("#"+key).textContent = result[key] || "—";
-  const read = view.querySelector("#read-report");
-  read.onclick = () => {
-    const hidden = view.querySelector("#report-pages").classList.toggle("collapsed");
-    read.setAttribute("aria-expanded", String(!hidden));
-    read.textContent = hidden ? "報告書全文を表示" : "全文を閉じる";
-    if (!hidden) read.scrollIntoView({block:"start"});
-  };
   view.querySelector("#print").onclick = () => {
     try { window.print(); }
     catch { view.querySelector('[role="status"]').textContent = "印刷を開けません。端末の印刷機能をお試しください。保存せずにメッセージを確認できます。"; }
   };
-  view.querySelector("#record").focus({preventScroll:true});
+  view.querySelector(".issuer").focus({preventScroll:true});
   window.scrollTo(0, 0);
 }
 

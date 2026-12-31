@@ -134,32 +134,11 @@ function bars() {
 function primaryResult(target, type, index) {
   const result = candidates[index].join("・");
   const extra = index===2 ? "補正後参照推定値＝参照推定値＋補正値" : "";
-  const text = ["MR-001 / P04　"+type.title, "抽出結果　"+result, type.rule,
-    [type.columns,...type.rows].map(r=>r.join("　")).join("\n"),type.tableName,
-    type.table.map(r=>r.join("　")).join("\n"),extra].join("\n");
   target.innerHTML = `<div class="mono">PRIMARY ANALYSIS COMPLETE</div>
     <h2 tabindex="-1">抽出結果</h2><strong>${result}</strong>
+    <p>抽出条件　${type.rule}</p>
     <h3>${type.tableName}</h3>${table(type.table)}<p>${extra}</p>
-    <p>統合担当者への共有項目<br>元の解析値・抽出結果・追加照合資料</p>
-    <div class="share-tools"><button id="copy" aria-label="共有内容をコピー">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <rect x="7" y="7" width="10" height="11" rx="1"/><path d="M4 13H2V2h10v2"/></svg>コピー</button>
-      <span role="status"></span></div>
-    <details><summary>共有内容</summary><textarea readonly rows="9" aria-label="共有内容"></textarea></details>
     <a class="action" href="${url('integration/')}">統合検証へ →</a>`;
-  const area = target.querySelector("textarea");
-  area.value = text;
-  target.querySelector("#copy").onclick = async () => {
-    const status = target.querySelector('[role="status"]');
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "コピーしました。";
-    } catch {
-      area.parentElement.open = true;
-      area.select();
-      status.textContent = "選択した内容を手動でコピーしてください。";
-    }
-  };
 }
 
 export function terminal(view, role) {
